@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>קרנות ETF מומלצות</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:     #C9A84C;
+      --gold-mid: #B8962E;
+      --dark:     #2D2D2D;
+      --cream:    #F7F5F0;
+      --white:    #FFFFFF;
+      --muted:    #8A8078;
+      --hairline: rgba(45,45,45,0.07);
+      --shadow:   0 2px 6px rgba(45,45,45,0.04), 0 16px 40px rgba(45,45,45,0.07);
+      --green:    #1A7340;
+      --red:      #B83232;
+    }
+
+    body {
+      font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+      background: var(--cream);
+      color: var(--dark);
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 56px 24px 88px;
+    }
+
+    .wrapper { width: 100%; max-width: 820px; }
+
+    /* ── Eyebrow ── */
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .eyebrow-line { display: block; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; flex-shrink: 0; }
+    .eyebrow-text { font-family: 'Heebo', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+
+    h1 { font-family: 'Rubik', sans-serif; font-size: 36px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; color: var(--dark); margin-bottom: 10px; }
+
+    .subtitle { font-family: 'Heebo', sans-serif; font-size: 16px; font-weight: 300; color: var(--muted); margin-bottom: 48px; line-height: 1.6; }
+
+    /* ── Group ── */
+    .group { margin-bottom: 24px; }
+
+    .group-label {
+      font-family: 'Heebo', sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-right: 2px;
+    }
+
+    /* ── Rows card ── */
+    .etf-card {
+      background: var(--white);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 2px solid var(--gold);
+    }
+
+    /* ── ETF row ── */
+    .etf-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--hairline);
+      transition: background 0.15s;
+    }
+    .etf-row:last-child { border-bottom: none; }
+    .etf-row:hover { background: rgba(201,168,76,0.04); }
+
+    /* ── Ticker badge ── */
+    .ticker {
+      font-family: 'Rubik', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      background: var(--dark);
+      border-radius: 8px;
+      padding: 5px 10px;
+      min-width: 58px;
+      text-align: center;
+      flex-shrink: 0;
+      font-feature-settings: "tnum";
+    }
+
+    /* ── Fund info ── */
+    .fund-info { flex: 1; min-width: 0; }
+
+    .fund-name {
+      font-family: 'Rubik', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fund-sector {
+      font-family: 'Heebo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── Fee ── */
+    .fee-wrap { flex-shrink: 0; text-align: center; min-width: 56px; }
+
+    .fee {
+      font-family: 'Rubik', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-feature-settings: "tnum";
+      display: block;
+    }
+    .fee.low  { color: var(--green); }
+    .fee.high { color: var(--red); }
+
+    .fee-label {
+      font-family: 'Heebo', sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    /* ── Legend ── */
+    .legend {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 11.5px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+    .legend-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      body { padding: 32px 12px 60px; }
+      h1 { font-size: 26px; }
+      .subtitle { font-size: 14px; margin-bottom: 32px; }
+      .etf-row { gap: 12px; padding: 13px 16px; }
+      .fund-name { font-size: 13px; }
+      .fund-sector { font-size: 11.5px; }
+      .fee { font-size: 15px; }
+      .ticker { min-width: 50px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">קרנות ETF</span>
+  </div>
+  <h1>קרנות סל להשקעה פסיבית</h1>
+  <p class="subtitle">סקירה לפי קטגוריה – מה כל קרן עוקבת אחריה ומה עולה לך לשנה</p>
+
+  <!-- שוק רחב -->
+  <div class="group">
+    <div class="group-label">שוק רחב</div>
+    <div class="etf-card">
+      <div class="etf-row">
+        <div class="ticker">VOO</div>
+        <div class="fund-info">
+          <div class="fund-name">Vanguard S&amp;P 500</div>
+          <div class="fund-sector">S&amp;P 500 – 500 החברות הגדולות בארה״ב</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.03%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">QQQM</div>
+        <div class="fund-info">
+          <div class="fund-name">Invesco NASDAQ 100</div>
+          <div class="fund-sector">NASDAQ 100 – טכנולוגיה</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.15%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">VTWO</div>
+        <div class="fund-info">
+          <div class="fund-name">Vanguard Russell 2000</div>
+          <div class="fund-sector">חברות קטנות-בינוניות</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.10%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- דיבידנד וסקטורים -->
+  <div class="group">
+    <div class="group-label">דיבידנד וסקטורים</div>
+    <div class="etf-card">
+      <div class="etf-row">
+        <div class="ticker">VIG</div>
+        <div class="fund-info">
+          <div class="fund-name">Vanguard Div. Appreciation</div>
+          <div class="fund-sector">מגדילות דיבידנד עקביות</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.06%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">XLK</div>
+        <div class="fund-info">
+          <div class="fund-name">Tech Select Sector SPDR</div>
+          <div class="fund-sector">סקטור הטכנולוגיה</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.09%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">CIBR</div>
+        <div class="fund-info">
+          <div class="fund-name">First Trust Cybersecurity</div>
+          <div class="fund-sector">אבטחת סייבר</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee high">0.60%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">ICLN</div>
+        <div class="fund-info">
+          <div class="fund-name">iShares Global Clean Energy</div>
+          <div class="fund-sector">אנרגיה מתחדשת</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee high">0.41%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- שווקים בינלאומיים -->
+  <div class="group">
+    <div class="group-label">שווקים בינלאומיים</div>
+    <div class="etf-card">
+      <div class="etf-row">
+        <div class="ticker">VGK</div>
+        <div class="fund-info">
+          <div class="fund-name">Vanguard FTSE Europe</div>
+          <div class="fund-sector">שוק אירופה</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.08%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+      <div class="etf-row">
+        <div class="ticker">VWO</div>
+        <div class="fund-info">
+          <div class="fund-name">Vanguard FTSE Emerging</div>
+          <div class="fund-sector">שווקים מתעוררים</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee low">0.08%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ניהול אקטיבי -->
+  <div class="group">
+    <div class="group-label">ניהול אקטיבי</div>
+    <div class="etf-card">
+      <div class="etf-row">
+        <div class="ticker">ARK</div>
+        <div class="fund-info">
+          <div class="fund-name">ARK Innovation ETF</div>
+          <div class="fund-sector">חדשנות – ניהול אקטיבי</div>
+        </div>
+        <div class="fee-wrap">
+          <span class="fee high">0.75%</span>
+          <span class="fee-label">דמי ניהול</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <span class="legend-dot" style="background: var(--green);"></span>
+      עד 0.20% – דמי ניהול נמוכים (פסיבי)
+    </div>
+    <div class="legend-item">
+      <span class="legend-dot" style="background: var(--red);"></span>
+      מעל 0.20% – דמי ניהול גבוהים יחסית
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

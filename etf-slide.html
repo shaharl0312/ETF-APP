@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>קרנות ETF – סלייד</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:     #C9A84C;
+      --gold-mid: #B8962E;
+      --dark:     #2D2D2D;
+      --cream:    #F7F5F0;
+      --cream-alt:#EFEBE2;
+      --white:    #FFFFFF;
+      --muted:    #8A8078;
+      --hairline: rgba(45,45,45,0.07);
+      --shadow:   0 2px 8px rgba(45,45,45,0.05), 0 12px 32px rgba(45,45,45,0.08);
+      --green:    #1A7340;
+      --red:      #B83232;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      background: var(--cream);
+      background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(201,168,76,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 82% 88%, rgba(45,45,45,0.04) 0%, transparent 45%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+      color: var(--dark);
+    }
+
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      padding: 52px 72px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      flex-shrink: 0;
+      transform-origin: center center;
+    }
+
+    /* ── Header ── */
+    .slide-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; flex-direction: column; }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .eyebrow-line {
+      display: block;
+      width: 28px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .eyebrow-text {
+      font-family: 'Heebo', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    h1 {
+      font-family: 'Rubik', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--dark);
+    }
+
+    .subtitle {
+      font-family: 'Heebo', sans-serif;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Legend — top left */
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--muted);
+    }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* ── Content: 3 columns ── */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .col { display: flex; flex-direction: column; min-height: 0; }
+
+    .col-label {
+      font-family: 'Heebo', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      padding-right: 2px;
+    }
+
+    /* Card */
+    .etf-card {
+      background: var(--white);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border-top: 2px solid var(--gold);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Row */
+    .etf-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .etf-row:last-child { border-bottom: none; }
+
+    /* Ticker */
+    .ticker {
+      font-family: 'Rubik', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      background: var(--dark);
+      border-radius: 7px;
+      padding: 4px 9px;
+      min-width: 52px;
+      text-align: center;
+      flex-shrink: 0;
+      font-feature-settings: "tnum";
+    }
+
+    /* Fund info */
+    .fund-info { flex: 1; min-width: 0; }
+
+    .fund-name {
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fund-sector {
+      font-family: 'Heebo', sans-serif;
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      margin-top: 1px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Fee */
+    .fee-wrap {
+      flex-shrink: 0;
+      text-align: center;
+      min-width: 54px;
+    }
+
+    .fee {
+      font-family: 'Rubik', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-feature-settings: "tnum";
+      display: block;
+    }
+    .fee.low  { color: var(--green); }
+    .fee.high { color: var(--red); }
+
+    .fee-label {
+      font-family: 'Heebo', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 1px;
+      display: block;
+    }
+
+    /* Filler rows — absorb remaining card space so real rows stay compact */
+    .filler {
+      flex: 1;
+      border-bottom: 1px solid var(--hairline);
+      min-height: 0;
+    }
+    .filler:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+<div class="slide">
+
+  <!-- Header -->
+  <div class="slide-header">
+    <div class="header-left">
+      <div class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <span class="eyebrow-text">קרנות ETF</span>
+      </div>
+      <h1>קרנות סל אמריקאיות</h1>
+      <p class="subtitle">מספר דוגמאות – קרנות עוקבות מדד בעלויות נמוכות, לפי קטגוריה</p>
+    </div>
+    <div class="legend">
+      <div class="legend-item">
+        <span class="legend-dot" style="background: var(--green);"></span>
+        עד 0.20% – דמי ניהול נמוכים (פסיבי)
+      </div>
+      <div class="legend-item">
+        <span class="legend-dot" style="background: var(--red);"></span>
+        מעל 0.20% – דמי ניהול גבוהים יחסית
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Columns -->
+  <div class="columns">
+
+    <!-- שוק רחב -->
+    <div class="col">
+      <div class="col-label">שוק רחב</div>
+      <div class="etf-card">
+        <div class="etf-row">
+          <div class="ticker">VOO</div>
+          <div class="fund-info">
+            <div class="fund-name">Vanguard S&amp;P 500</div>
+            <div class="fund-sector">S&amp;P 500 – 500 הגדולות בארה״ב</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.03%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">QQQM</div>
+          <div class="fund-info">
+            <div class="fund-name">Invesco NASDAQ 100</div>
+            <div class="fund-sector">NASDAQ 100 – טכנולוגיה</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.15%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">VTWO</div>
+          <div class="fund-info">
+            <div class="fund-name">Vanguard Russell 2000</div>
+            <div class="fund-sector">חברות קטנות-בינוניות</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.10%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="filler"></div>
+        <div class="filler"></div>
+      </div>
+    </div>
+
+    <!-- דיבידנד וסקטורים -->
+    <div class="col">
+      <div class="col-label">דיבידנד, סקטורים וחדשנות</div>
+      <div class="etf-card">
+        <div class="etf-row">
+          <div class="ticker">VIG</div>
+          <div class="fund-info">
+            <div class="fund-name">Vanguard Div. Appreciation</div>
+            <div class="fund-sector">מגדילות דיבידנד עקביות</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.06%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">XLK</div>
+          <div class="fund-info">
+            <div class="fund-name">Tech Select Sector SPDR</div>
+            <div class="fund-sector">סקטור הטכנולוגיה</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.09%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">CIBR</div>
+          <div class="fund-info">
+            <div class="fund-name">First Trust Cybersecurity</div>
+            <div class="fund-sector">אבטחת סייבר</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee high">0.60%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">ICLN</div>
+          <div class="fund-info">
+            <div class="fund-name">iShares Global Clean Energy</div>
+            <div class="fund-sector">אנרגיה מתחדשת</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee high">0.41%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">ARKK</div>
+          <div class="fund-info">
+            <div class="fund-name">ARK Innovation ETF</div>
+            <div class="fund-sector">חדשנות – ניהול אקטיבי</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee high">0.75%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- שווקים בינלאומיים -->
+    <div class="col">
+      <div class="col-label">שווקים בינלאומיים</div>
+      <div class="etf-card">
+        <div class="etf-row">
+          <div class="ticker">VGK</div>
+          <div class="fund-info">
+            <div class="fund-name">Vanguard FTSE Europe</div>
+            <div class="fund-sector">שוק אירופה</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.08%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <div class="etf-row">
+          <div class="ticker">VWO</div>
+          <div class="fund-info">
+            <div class="fund-name">Vanguard FTSE Emerging</div>
+            <div class="fund-sector">שווקים מתעוררים</div>
+          </div>
+          <div class="fee-wrap">
+            <span class="fee low">0.08%</span>
+            <span class="fee-label">דמי ניהול</span>
+          </div>
+        </div>
+        <!-- filler rows for visual balance -->
+        <div class="filler"></div>
+        <div class="filler"></div>
+        <div class="filler"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script>
+  (function () {
+    function fit() {
+      var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      document.querySelector('.slide').style.transform = 'scale(' + scale + ')';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
